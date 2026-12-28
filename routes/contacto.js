@@ -1,13 +1,3 @@
-const express = require('express');
-const nodemailer = require('nodemailer');
-const router = express.Router();
-
-// Mostrar formulario de contacto
-router.get('/', (req, res) => {
-  res.render('contacto', { titulo: 'Contacto' });
-});
-
-// Recibir formulario y enviar correo
 router.post('/', async (req, res) => {
   const { nombre, email, mensaje } = req.body;
 
@@ -20,7 +10,7 @@ router.post('/', async (req, res) => {
         pass: process.env.MAIL_PASS,
       },
     });
-    
+
     await transporter.sendMail({
       from: '"Mundo Medusas" <no-reply@medusas.local>',
       to: process.env.MAIL_TO,
@@ -28,7 +18,16 @@ router.post('/', async (req, res) => {
       subject: `Consulta de ${nombre}`,
       text: `Nombre: ${nombre}\nCorreo: ${email}\n\nMensaje:\n${mensaje}`,
     });
+
+    res.render('contacto', {
+      titulo: 'Contacto',
+      enviado: true,
+    });
+  } catch (error) {
+    console.error('Error enviando correo:', error);
+    res.status(500).render('contacto', {
+      titulo: 'Contacto',
+      error: 'No se pudo enviar el mensaje.',
+    });
   }
 });
-
-module.exports = router;
