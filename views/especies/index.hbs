@@ -1,0 +1,49 @@
+<section>
+  <div class="page-header">
+    <h1>Especies registradas</h1>
+    <a href="/especies/nueva" class="btn">+ Nueva especie</a>
+  </div>
+
+  {{#if especies.length}}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre común</th>
+            <th>Nombre científico</th>
+            <th>Clase</th>
+            <th>Peligrosidad</th>
+            <th>Hábitat</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each especies}}
+            <tr>
+              <td>{{this.id}}</td>
+              <td><strong>{{this.nombre_comun}}</strong></td>
+              <td><em>{{this.nombre_cientifico}}</em></td>
+              <td>{{this.clase}}</td>
+              <td>{{this.peligrosidad}}</td>
+              <td>{{this.habitat}}</td>
+              <td class="actions">
+                <a href="/especies/{{this.id}}/editar">Editar</a>
+                <form action="/especies/{{this.id}}/eliminar" method="POST" class="inline-form">
+                  <button type="submit" onclick="return confirm('¿Eliminar esta especie?')">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+            {{#if this.descripcion}}
+              <tr class="desc-row">
+                <td colspan="7" class="row-desc">{{this.descripcion}}</td>
+              </tr>
+            {{/if}}
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  {{else}}
+    <p>No hay especies cargadas todavía.</p>
+  {{/if}}
+</section>

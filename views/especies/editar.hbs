@@ -1,0 +1,28 @@
+<section class="form-box">
+  <div class="page-header">
+    <h1>Editar especie</h1>
+    <a href="/especies" class="btn btn-secondary">Volver</a>
+  </div>
+
+  <form action="/especies/{{especie.id}}/editar" method="POST" class="form">
+    <label for="nombre_comun">Nombre común</label>
+    <input id="nombre_comun" name="nombre_comun" type="text" value="{{especie.nombre_comun}}" required>
+
+    <label for="nombre_cientifico">Nombre científico</label>
+    <input id="nombre_cientifico" name="nombre_cientifico" type="text" value="{{especie.nombre_cientifico}}" required>
+
+    <label for="clase">Clase</label>
+    <input id="clase" name="clase" type="text" value="{{especie.clase}}" required>
+
+    <label for="peligrosidad">Peligrosidad</label>
+    <input id="peligrosidad" name="peligrosidad" type="text" value="{{especie.peligrosidad}}" required>
+
+    <label for="habitat">Hábitat</label>
+    <input id="habitat" name="habitat" type="text" value="{{especie.habitat}}" required>
+
+    <label for="descripcion">Descripción</label>
+    <textarea id="descripcion" name="descripcion" rows="4">{{especie.descripcion}}</textarea>
+
+    <button type="submit" class="btn">Actualizar</button>
+  </form>
+</section>

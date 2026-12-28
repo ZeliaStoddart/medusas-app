@@ -1,0 +1,38 @@
+<section class="form-box">
+  <div class="page-header">
+    <h1>Nueva especie</h1>
+    <a href="/especies" class="btn btn-secondary">Volver</a>
+  </div>
+
+  <form action="/especies" method="POST" class="form">
+    <label for="nombre_comun">Nombre común</label>
+    <input id="nombre_comun" name="nombre_comun" type="text" required>
+
+    <label for="nombre_cientifico">Nombre científico</label>
+    <input id="nombre_cientifico" name="nombre_cientifico" type="text" required>
+
+    <label for="clase">Clase</label>
+    <select id="clase" name="clase">
+      <option value="Scyphozoa">Scyphozoa</option>
+      <option value="Cubozoa">Cubozoa</option>
+      <option value="Hydrozoa">Hydrozoa</option>
+      <option value="Staurozoa">Staurozoa</option>
+    </select>
+
+    <label for="peligrosidad">Peligrosidad</label>
+    <select id="peligrosidad" name="peligrosidad">
+      <option value="Baja">Baja</option>
+      <option value="Moderada">Moderada</option>
+      <option value="Alta">Alta</option>
+      <option value="Extrema">Extrema</option>
+    </select>
+
+    <label for="habitat">Hábitat</label>
+    <input id="habitat" name="habitat" type="text" required>
+
+    <label for="descripcion">Descripción</label>
+    <textarea id="descripcion" name="descripcion" rows="4"></textarea>
+
+    <button type="submit" class="btn">Guardar</button>
+  </form>
+</section>
