@@ -28,14 +28,6 @@ router.post('/', async (req, res) => {
       subject: `Consulta de ${nombre}`,
       text: `Nombre: ${nombre}\nCorreo: ${email}\n\nMensaje:\n${mensaje}`,
     });
-
-    res.render('contacto', { titulo: 'Contacto', enviado: true });
-  } catch (error) {
-    console.error(error);
-    res.render('contacto', {
-      titulo: 'Contacto',
-      error: 'No se pudo enviar el correo. Revisá los datos de .env.',
-    });
   }
 });
 
